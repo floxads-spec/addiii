@@ -194,4 +194,256 @@ h1{
 
 </body>
 </html>
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MONEY X SHUBH</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ min-height:100vh;
+ background:#050505;
+ color:white;
+ font-family:Poppins,sans-serif;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+}
+
+/* LIVE BACKGROUND */
+.bg{
+ position:fixed;
+ inset:0;
+ background:
+ radial-gradient(circle at 20% 30%,#9b6b1e33,transparent 35%),
+ radial-gradient(circle at 80% 70%,#c18a2930,transparent 35%),
+ #050505;
+ animation:bgmove 8s ease-in-out infinite alternate;
+}
+
+@keyframes bgmove{
+ 0%{transform:scale(1)}
+ 100%{transform:scale(1.2) rotate(3deg)}
+}
+
+/* GOLDEN LIGHT */
+.light{
+ position:fixed;
+ width:300px;
+ height:300px;
+ border-radius:50%;
+ background:#dcae4330;
+ filter:blur(100px);
+ animation:float 9s ease-in-out infinite alternate;
+}
+
+.light.one{top:5%;left:-100px}
+.light.two{bottom:0;right:-100px;animation-delay:2s}
+
+@keyframes float{
+ to{transform:translate(130px,-80px) scale(1.4)}
+}
+
+/* PARTICLES */
+.particles{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ background-image:
+ radial-gradient(#e5bd61 1px,transparent 1px),
+ radial-gradient(#b98932 1px,transparent 1px);
+ background-size:65px 65px,100px 100px;
+ background-position:0 0,30px 30px;
+ animation:particleMove 18s linear infinite;
+ opacity:.35;
+}
+
+@keyframes particleMove{
+ to{background-position:0 -300px,30px -400px}
+}
+
+/* CARD */
+.container{
+ position:relative;
+ z-index:5;
+ width:90%;
+ max-width:430px;
+ padding:40px 24px;
+ text-align:center;
+ border-radius:27px;
+ border:1px solid #c9a24c66;
+ background:linear-gradient(145deg,#19160f,#080808 70%);
+ box-shadow:0 0 50px #b78b3230,inset 0 0 25px #d5a63d0a;
+ animation:cardEntry 1.2s ease;
+}
+
+@keyframes cardEntry{
+ from{opacity:0;transform:translateY(50px) scale(.92)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* ROTATING LOGO RING */
+.logo-wrap{
+ position:relative;
+ width:160px;
+ height:160px;
+ margin:0 auto 27px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.logo-wrap:before{
+ content:"";
+ position:absolute;
+ inset:-8px;
+ border-radius:50%;
+ border:2px solid transparent;
+ border-top-color:#ffdc79;
+ border-right-color:#bd8628;
+ animation:rotate 3s linear infinite;
+ box-shadow:0 0 18px #d7a63b55;
+}
+
+.logo-wrap:after{
+ content:"";
+ position:absolute;
+ inset:-15px;
+ border-radius:50%;
+ border:1px dashed #c99a3d99;
+ animation:rotate 12s linear infinite reverse;
+}
+
+@keyframes rotate{
+ to{transform:rotate(360deg)}
+}
+
+.logo{
+ width:145px;
+ height:145px;
+ border-radius:50%;
+ overflow:hidden;
+ border:3px solid #d6ad52;
+ box-shadow:0 0 30px #d5a63d66;
+ position:relative;
+}
+
+.logo img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+/* LOGO SHINE */
+.logo:after{
+ content:"";
+ position:absolute;
+ top:-100%;
+ left:-100%;
+ width:65%;
+ height:300%;
+ transform:rotate(35deg);
+ background:linear-gradient(90deg,transparent,#ffffff80,transparent);
+ animation:logosheen 4s infinite;
+}
+
+@keyframes logosheen{
+ 0%,35%{left:-100%}
+ 75%,100%{left:150%}
+}
+
+/* HEADING */
+h1{
+ font-family:Orbitron,sans-serif;
+ font-size:clamp(28px,8vw,38px);
+ font-weight:900;
+ letter-spacing:1px;
+ background:linear-gradient(90deg,#fff4c7,#d9a83f,#fff4c7);
+ background-size:200%;
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+ animation:textshine 4s linear infinite;
+}
+
+@keyframes textshine{
+ to{background-position:200% center}
+}
+
+.line{
+ width:90px;
+ height:3px;
+ margin:18px auto;
+ border-radius:10px;
+ background:linear-gradient(90deg,transparent,#f3ce70,transparent);
+ box-shadow:0 0 15px #d4a33c;
+}
+
+.subtitle{
+ font-size:12px;
+ letter-spacing:2px;
+ color:#c4b89c;
+ margin-bottom:30px;
+}
+
+/* PREMIUM CTA */
+.cta{
+ position:relative;
+ overflow:hidden;
+ display:block;
+ padding:17px 12px;
+ width:100%;
+ border-radius:13px;
+ text-decoration:none;
+ color:#171006;
+ font-size:15px;
+ font-weight:800;
+ letter-spacing:1px;
+ background:linear-gradient(110deg,#f8df91,#b78325,#ffe6a1,#bd8d35);
+ background-size:300%;
+ box-shadow:0 0 20px #d6a43d66;
+ animation:buttonGlow 2s ease-in-out infinite alternate,buttonColor 5s linear infinite;
+ transition:.3s;
+}
+
+@keyframes buttonGlow{
+ to{box-shadow:0 0 38px #e4b84caa,0 0 65px #b9873244}
+}
+
+@keyframes buttonColor{
+ to{background-position:300% center}
+}
+
+.cta:before{
+ content:"";
+ position:absolute;
+ top:0;
+ left:-100%;
+ width:50%;
+ height:100%;
+ transform:skewX(-25deg);
+ background:linear-gradient(90deg,transparent,#ffffffa0,transparent);
+ animation:buttonShine 3s infinite;
+}
+
+@keyframes buttonShine{
+ to{left:160%}
+}
+
+.cta:hover{
+ transform:translateY(-5px) scale(1.025);
+ box-shadow:0 0 40px #f3c65c;
+}
+
+.footer{
+ margin-top:30px;
+ font-size:10px;
+ color:#998
